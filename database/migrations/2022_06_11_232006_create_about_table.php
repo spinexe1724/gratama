@@ -15,8 +15,7 @@ return new class extends Migration
     {
         Schema::create('about', function (Blueprint $table) {
             $table->id();
-            $table->string('judul');
-            $table->string('subjudul');
+            $table->string('image');
             $table->string('deskripsi_1');
             $table->string('deskripsi_2');
             $table->string('kelebihan_1');

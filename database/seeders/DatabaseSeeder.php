@@ -13,19 +13,5 @@ class DatabaseSeeder extends Seeder
      *
      * @return void
      */
-    public function run()
-    {
-       User::create([
-           'name' => 'Bioskopy',
-           'email' => 'bioskopy@gmail.com',
-           'password' => Hash::make('123')
-       ]);
-
-        User::create([
-           'name' => 'contoh',
-           'email' => 'contoh@gmail.com',
-           'password' => Hash::make('contoh')
-       ]);
-    }
-    
+  
 }

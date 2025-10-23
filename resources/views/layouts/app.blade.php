@@ -54,6 +54,7 @@ scratch. This page gets rid of all links and provides the needed markup only.
       <!-- Sidebar Menu -->
       <nav class="mt-2">
         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+                @if(Auth::user()->email !== 'hrdcv@gratama-finance.co.id')
             <li class="nav-item">
                 <a href="/admin/dashboard" class="nav-link">
                   <i class="nav-icon fas fa-tachometer-alt"></i>
@@ -115,8 +116,39 @@ scratch. This page gets rid of all links and provides the needed markup only.
                   <p>Data Teams</p>
                 </a>
               </li>
+           
+               <li class="nav-item">
+                <a href="/admin/users" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Data Users</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="/admin/publikasis" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Publikasi</p>
+                </a>
+              </li>
+               <li class="nav-item">
+                <a href="/admin/kategori_laporans" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Data Kategori Laporan</p>
+                </a>
+              </li>
+               <li class="nav-item">
+                <a href="/admin/laporans" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Data Laporan</p>
+                </a>
+              </li>
             </ul>
           </li>
+           <li class="nav-item">
+                <a href="/admin/careers" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Data Careers</p>
+                </a>
+              </li>
           <li class="nav-item">
             <a href="/admin/about" class="nav-link">
               <i class="nav-icon fas fa-user"></i>
@@ -125,6 +157,7 @@ scratch. This page gets rid of all links and provides the needed markup only.
               </p>
             </a>
           </li>
+          
           <li class="nav-item">
             <a href="/admin/contact" class="nav-link">
               <i class="nav-icon fas fa-phone"></i>
@@ -133,6 +166,15 @@ scratch. This page gets rid of all links and provides the needed markup only.
               </p>
             </a>
           </li>
+          @endif
+        @can('isHRD')
+             <li class="nav-item">
+                <a href="/admin/careers" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Data Careers</p>
+                </a>
+              </li>
+              @endcan
           <li class="nav-item">
             <a href="/login" class="nav-link">
               <i class="nav-icon fas fa-arrow-left"></i>

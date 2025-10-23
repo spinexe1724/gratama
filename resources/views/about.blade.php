@@ -16,20 +16,17 @@
             <form action="/admin/about/{{ $about->id }}" method="POST" enctype="multipart/form-data">
                 @method('PUT')
                 @csrf
+                {{-- Tampilkan gambar saat ini --}}
+                <img src="/image/{{ $about->image }}" alt="" class="img-fluid mb-3">
+
                 <div class="form-group">
-                    <label for="">Judul</label>
-                    <input type="text" class="form-control" name="judul" placeholder="Judul" value="{{ $about->judul }}">
+                    <label for="">Gambar</label>
+                    <input type="file" class="form-control" name="image">
                 </div>
-                @error('judul')
+                @error('image')
                 <small style="color:red">{{$message}}</small>
                 @enderror
-                <div class="form-group">
-                    <label for="">Subjudul</label>
-                    <textarea name="subjudul" id="" cols="30" rows="5" class="form-control" placeholder="Subjudul">{{ $about->subjudul }}</textarea>
-                </div>
-                @error('subjudul')
-                <small style="color:red">{{$message}}</small>
-                @enderror
+
                 <div class="form-group">
                     <label for="">Deskripsi 1</label>
                     <textarea name="deskripsi_1" id="" cols="30" rows="10" class="form-control" placeholder="Deskripsi 1">{{ $about->deskripsi_1 }}</textarea>
@@ -53,21 +50,21 @@
                 @enderror
                 <div class="form-group">
                     <label for="">Kelebihan 2</label>
-                    <input type="text" class="form-control" name="kelebihan_2" placeholder="Kelebihan 2" value="{{ $about->kelebihan_1 }}">
+                    <input type="text" class="form-control" name="kelebihan_2" placeholder="Kelebihan 2" value="{{ $about->kelebihan_2 }}">
                 </div>
                 @error('kelebihan_2')
                 <small style="color:red">{{$message}}</small>
                 @enderror
                 <div class="form-group">
                     <label for="">Kelebihan 3</label>
-                    <input type="text" class="form-control" name="kelebihan_3" placeholder="Kelebihan 3" value="{{ $about->kelebihan_1 }}">
+                    <input type="text" class="form-control" name="kelebihan_3" placeholder="Kelebihan 3" value="{{ $about->kelebihan_3 }}">
                 </div>
                 @error('kelebihan_3')
                 <small style="color:red">{{$message}}</small>
                 @enderror
                 <div class="form-group">
                     <label for="">Kelebihan 4</label>
-                    <input type="text" class="form-control" name="kelebihan_4" placeholder="Kelebihan 4" value="{{ $about->kelebihan_1 }}">
+                    <input type="text" class="form-control" name="kelebihan_4" placeholder="Kelebihan 4" value="{{ $about->kelebihan_4 }}">
                 </div>
                 @error('kelebihan_4')
                 <small style="color:red">{{$message}}</small>

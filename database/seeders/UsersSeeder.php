@@ -16,10 +16,15 @@ class UsersSeeder extends Seeder
      */
     public function run()
     {
+
+
         User::create([
-           'name' => 'gratama',
-           'email' => 'gratama@gmail.com',
-           'password' => Hash::make('contoh')
+           'name' => 'Romy',
+           'email' => 'romy@gratama-finance.co.id',
+           'password' => Hash::make('admin123')
        ]);
+
+       
     }
+    
 }

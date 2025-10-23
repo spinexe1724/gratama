@@ -27,8 +27,8 @@
 
 <body>
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow shadow-sm fixed-top custom-navbar">
-  <div class="container d-flex align-items-center">
-    <a class="navbar-brand">
+  <div class="container-fluid">
+    <a href="{{ url('/') }}" class="navbar-brand">
       <img src="assets/img/logoG.png" alt="Digital Creative" class="logo">
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
@@ -60,17 +60,10 @@
         </li>
 
         <!-- Hubungi Kami Dropdown -->
-        <li class="nav-item dropdown mx-3">
-          <a class="nav-link fw-bolder dropdown-toggle @if(Request::is('contact')) active @endif" href="#"
-            id="contactDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Hubungi Kami
-          </a>
-          <ul class="dropdown-menu" aria-labelledby="contactDropdown">
-            <li><a class="dropdown-item" href="contact">Kontak</a></li>
-            <li><a class="dropdown-item" href="http://localhost/pengaduan/contact.html" target="_blank">Pengaduan</a></li>
-            <!-- <li><a class="dropdown-item" href="lokasi">Lokasi Kantor</a></li> -->
-          </ul>
+       <li class="nav-item mx-3">
+          <a class="nav-link fw-bolder @if(Request::is('contact')) active @endif" href="contact">Hubungi Kami</a>
         </li>
+
 
         <!-- Pengaduan Dropdown -->
         <!-- <li class="nav-item dropdown mx-3">
@@ -88,7 +81,9 @@
     </div>
     <div class="marquee-container ms-auto d-none d-lg-block">
       <div class="marquee">
+        <a href="/login" target="_blank" style="text-decoration:none;color:#C62E2E">
         <span>Gratama telah berizin dan diawasi oleh OJK.</span>
+  </a>
       </div>
     </div>
   </div>
@@ -170,6 +165,12 @@
         list-style: none;
         padding-left: 0;
     }
+      .navbar-brand img,
+  .logo {
+    height: 70px;
+    width: auto;
+    object-fit: contain;
+  }
 
     .about-list li {
         display: flex;
@@ -259,6 +260,9 @@
     margin-bottom: 50px;
     flex-wrap: wrap;
 }
+ .navbar .dropdown-item:hover {
+    background-color: #cccccc;
+  }
 
 /* Kontainer setiap logo dan judul */
 .logo-icon-container {
@@ -337,6 +341,11 @@
     text-decoration: none;
     border-radius: 5px;
 }
+.nav-link.active {
+    color: #ff4081;
+    border-bottom: 4px solid #ff4081;
+  }
+
 
 /* Responsif untuk tampilan mobile */
 @media (max-width: 768px) {
@@ -391,44 +400,25 @@
 </style>
 
 
-  <div class="bootsidemenu-container bootsidemenu-right" id="sideMenu">
-    <!-- Tombol Toggle (bulat) -->
-    <button id="toggleMenu" class="toggle-menu">❯❯</button>
-
-    <!-- Item Menu -->
-    <a href="https://api.whatsapp.com/send/?phone=6287736879970&text=Hallo++Gratama+Finance+Indonesia&type=phone_number&app_absent=0" target="_blank" id="whatsapp-button" class="bootsidemenu-item">
-        <img src="assets/img/wa.png" alt="WhatsApp" class="whatsapp-icon">
-    </a>
-    <!-- <a href="https://www.instagram.com/lokerjakarta.info/p/CHZNsVZldNy/</a>" class="bootsidemenu-item">
-        <i class="fab fa-instagram fa-2x"></i>
-    </a> -->
-</div>
+  <a href="https://wa.me/6287736879970?" class="whatsapp-button" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
 
   <!-- footer -->
+  <!-- footer
 <footer class="mt-5">
-  <div class="footer-top bg-dark text-white p-5">
+  <div class="footer-top bg-dark text-white p-3">
     <div class="container-fluid">
       <div class="row">
-        <div class="col-md-1"></div>
-        <div class="col-md-3">
-          <h4 class="fw-bold">{{$contact->name}}</h4>
-          <p>{{$contact->description}}</p>
-          <p><strong>Telp :</strong> {{$contact->telepon}}</p>
-          <p><strong>Email:</strong> {{$contact->email}}</p>
+        <div class="col-md-3 ">
+          <h4 class="fw-bold">{{ $contact->name }}</h4>
+          <p>{{ $contact->description }}</p>
+          <p><strong>Telp :</strong> {{ $contact->telepon }}</p>
+          <p><strong>Email:</strong> {{ $contact->email }}</p>
         </div>
-        <!-- <div class="col-md-2">
-          <h4 class="fw-bold">Layanan Kami</h4>
-          <ul class="list-group list-unstyled">
-            @foreach($services as $service)
-            <li class="list-item">
-              <a href="#" class="text-decoration-none text-white">
-                <i class="fa fa-chevron-right primary"></i> {{$service->title}}
-              </a>
-            </li>
-            @endforeach
-          </ul>
-        </div> -->
-        <div class="col-md-2">
+          <div class="col-md-2"></div>
+
+        <div class="col-md-2 mt-5">
           <h4 class="fw-bold">Tautan</h4>
           <ul class="list-group list-unstyled">
             <li class="list-item">
@@ -453,38 +443,37 @@
             </li>
           </ul>
         </div>
+                  <div class="col-md-2"></div>
+
+
         <div class="col-md-3 d-flex flex-column align-items-center">
-          <div class="logo-top mb-3">
+          <div class="logo-bottom d-flex justify-content-between w-100">
             <img src="assets/img/logoG2.png" alt="Logo G2" class="img-fluid logo-bordered" style="max-width: 100%;">
+            
           </div>
           <div class="logo-bottom d-flex justify-content-between w-100">
             <img src="assets/img/laps-logo.png" alt="Logo LAPS" class="img-fluid logo-bordered" style="max-width: 48%;">
             <img src="assets/img/logo-appi.png" alt="Logo APPI" class="img-fluid logo-bordered" style="max-width: 48%;">
           </div>
         </div>
+        </div>
       </div>
     </div>
-  </div>
+  </div> -->
   <div class="footer-down bg-darker text-white px-5 py-3">
     <div class="container-fluid">
       <div class="row">
         <div class="col-md-1"></div>
         <div class="col-md-5">
-          <div>&copy; 2024 <strong>PT. Gratama Finance Indonesia</strong>. All Rights Reserved.</div>
-          <div>Design by me</div>
+          <div>&copy; 2025 <strong>PT. Gratama Finance Indonesia</strong>. All Rights Reserved.</div>
         </div>
         <div class="col-md-5 text-end">
           <a href="#" class="text-white mx-2">
-            <i class="fab fa-instagram fa-2x"></i>
           </a>
-          <!-- Uncomment if you want to add more social links -->
-          <!-- <a href="#" class="text-white mx-2">
-            <i class="fab fa-youtube fa-2x"></i>
-          </a> -->
+        </div>
       </div>
     </div>
   </div>
-</footer>
 
 <style>
 .footer-top {
@@ -526,6 +515,29 @@ ul.list-group {
     list-style: none;
     margin: 0;
 }
+.whatsapp-button {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  color: #FFF;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 30px;
+  line-height: 60px;
+  z-index: 100;
+  box-shadow: 2px 2px 3px #999;
+  transition: all 0.3s ease-in-out;
+}
+.whatsapp-button:hover {
+  transform: scale(1.1);
+  background-color: #128C7E;
+}
+.whatsapp-button i {
+  color: #FFF;
+}
 
 ul.list-group .list-item {
     margin-bottom: 10px;
@@ -552,7 +564,7 @@ ul.list-group .list-item a {
 @media (max-width: 768px) {
     .footer-top .col-md-3, 
     .footer-top .col-md-2 {
-        text-align: center;
+        text-align: left;
         margin-bottom: 20px;
     }
 
@@ -771,20 +783,47 @@ ul.list-group .list-item a {
 </script>
 
 <script>
-  $(document).ready(function() {
-    // Saat mengarahkan kursor ke menu dropdown
-    $('.nav-item.dropdown').hover(
-        function() {
-            // Slide down pada dropdown-menu
-            $(this).find('.dropdown-menu').stop(true, true).slideDown(200);
-        },
-        function() {
-            // Slide up pada dropdown-menu
-            $(this).find('.dropdown-menu').stop(true, true).slideUp(200);
-        }
-    );
-});
+$(document).ready(function() {
+    
+    // --- This function checks if the device is a touch device ---
+    function isTouchDevice() {
+        return ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    }
 
+    if (isTouchDevice()) {
+        // --- MOBILE (CLICK) LOGIC ---
+        $('.nav-item.dropdown > a').on('click', function(e) {
+            // Prevent the link from navigating away
+            e.preventDefault(); 
+            // Find the dropdown menu and slide it up or down
+            var $dropdownMenu = $(this).next('.dropdown-menu');
+            // Close other open menus
+            $('.dropdown-menu').not($dropdownMenu).slideUp(200);
+            $dropdownMenu.slideToggle(200);
+        });
+
+        // --- Close menu when tapping anywhere else on the page ---
+        $(document).on('click', function(e) {
+            // If the click is NOT inside a dropdown, close all dropdowns
+            if (!$(e.target).closest('.nav-item.dropdown').length) {
+                $('.dropdown-menu').slideUp(200);
+            }
+        });
+
+    } else {
+        // --- DESKTOP (HOVER) LOGIC ---
+        $('.nav-item.dropdown').hover(
+            function() {
+                // On hover-in, slide down the menu
+                $(this).find('.dropdown-menu').stop(true, true).slideDown(200);
+            },
+            function() {
+                // On hover-out, slide up the menu
+                $(this).find('.dropdown-menu').stop(true, true).slideUp(200);
+            }
+        );
+    }
+});
 </script>
 
 <script>

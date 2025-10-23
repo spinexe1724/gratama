@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <link rel="icon" type="image/png" href="{{ asset('assets/img/logogratamaIcon.png') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <!-- Bootstrap CSS -->
   <link rel="stylesheet" href="assets/vendor/bootstrap/dist/css/bootstrap.min.css">
@@ -23,7 +24,7 @@
   <!-- Tambahkan CSS dan JS slick carousel -->
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-       <!-- right menu -->
+        <!-- right menu -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootsidemenu@1.0.2/dist/bootsidemenu.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@200&display=swap" rel="stylesheet">
@@ -32,9 +33,9 @@
 <body>
   <!-- navbar -->
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow shadow-sm fixed-top custom-navbar">
-  <div class="container d-flex align-items-center">
-    <a class="navbar-brand">
-      <img src="assets/img/logoG.png" alt="Digital Creative" class="logo">
+  <div class="container-fluid">
+    <a href="{{ url('/') }}" class="navbar-brand">
+      <img src="assets/img/logoG.png"  alt="Digital Creative" class="logo">
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
       aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -65,16 +66,8 @@
         </li>
 
         <!-- Hubungi Kami Dropdown -->
-        <li class="nav-item dropdown mx-3">
-          <a class="nav-link fw-bolder dropdown-toggle @if(Request::is('contact')) active @endif" href="#"
-            id="contactDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Hubungi Kami
-          </a>
-          <ul class="dropdown-menu" aria-labelledby="contactDropdown">
-            <li><a class="dropdown-item" href="contact">Kontak</a></li>
-            <li><a class="dropdown-item" href="http://localhost/pengaduan/contact.html" target="_blank">Pengaduan</a></li>
-            <!-- <li><a class="dropdown-item" href="lokasi">Lokasi Kantor</a></li> -->
-          </ul>
+          <li class="nav-item mx-3">
+          <a class="nav-link fw-bolder @if(Request::is('contact')) active @endif" href="contact">Hubungi Kami</a>
         </li>
 
         <!-- Pengaduan Dropdown -->
@@ -93,7 +86,9 @@
     </div>
     <div class="marquee-container ms-auto d-none d-lg-block">
       <div class="marquee">
+        <a href="/login" target="_blank" style="text-decoration:none;color:#C62E2E">
         <span>Gratama telah berizin dan diawasi oleh OJK.</span>
+  </a>
       </div>
     </div>
   </div>
@@ -107,7 +102,13 @@
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);  
     z-index: 1000;
   }
-
+.dropdown-menu li a:hover {
+  background-color: #f1f1f1; /* Light grey background on hover */
+}
+/* Show the dropdown menu on hover of the parent */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
   .navbar-nav {
     display: flex;
     align-items: center;
@@ -119,11 +120,12 @@
 
   .nav-link {
     padding: 10px 15px;
+
   }
 
   .nav-link.active {
     color: #ff4081;
-    border-bottom: 2px solid #ff4081;
+    border-bottom: 4px solid #ff4081;
   }
 
   .marquee-container {
@@ -153,12 +155,12 @@
   }
 
   .navbar .dropdown-item:hover {
-    background-color: #f0f0f0;
+    background-color: #cccccc;
   }
 
   .navbar-brand img,
   .logo {
-    height: 40px;
+    height:  70px;
     width: auto;
     object-fit: contain;
   }
@@ -172,7 +174,31 @@
     left: 0;
     z-index: 1000; /* Pastikan navbar selalu di atas */
 }
+.whatsapp-button {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  color: #FFF;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 30px;
+  line-height: 60px;
+  z-index: 100;
+  box-shadow: 2px 2px 3px #999;
+  transition: all 0.3s ease-in-out;
+}
 
+.whatsapp-button:hover {
+  transform: scale(1.1);
+  background-color: #128C7E;
+}
+
+.whatsapp-button i {
+  color: #FFF;
+}
 
   /* Responsiveness */
   @media (max-width: 991px) {
@@ -193,6 +219,9 @@
   .marquee-container {
     display: none;
   }
+  ul.list-group .list-item {
+    margin-left: 10px;
+}
 }
 </style>
 
@@ -200,7 +229,7 @@
   <!-- end navbar -->
 
   <!-- carousel -->
-<div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+<div id="carouselExampleCaptions" class="carousel slide " data-bs-ride="carousel" data-bs-interval="5000">
   <div class="carousel-indicators">
     <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
       aria-current="true" aria-label="Slide 1"></button>
@@ -208,14 +237,14 @@
     <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
   </div>
 
-  <div class="carousel-inner">
+  <div class="carousel-inner ">
     @foreach ($sliders as $index => $slider)
     <div class="carousel-item {{$index === 0 ? 'active' : ''}}">
       <img src="assets/img/{{$slider->image}}" class="d-block w-100 carousel-img" alt="..." />
-      <div class="carousel-caption d-none d-md-block">
+      <!-- <div class="carousel-caption d-none d-md-block">
         <h5>{{$slider->title}}</h5>
         <p>{{$slider->description}}</p>
-      </div>
+      </div> -->
     </div>
     @endforeach
   </div>
@@ -229,7 +258,9 @@
     <span class="visually-hidden">Next</span>
   </button>
 </div>
-
+<a href="https://wa.me/6287736879970?text=Hello%20there!" class="whatsapp-button" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
 <!-- Input kecepatan transisi -->
 
 <style>
@@ -238,57 +269,56 @@
     transition: transform 1s ease-in-out, opacity 1s ease-in-out;
   }
 
-  .carousel-item img {
+  
+.carousel-item img {
     object-fit: cover;
-    width: 100%;
-    height: auto;
-  }
+    padding-top: 5%;
+    height: 49vh;
+}
+  .whatsapp-button {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  color: #FFF;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 30px;
+  line-height: 60px;
+  z-index: 100;
+  box-shadow: 2px 2px 3px #999;
+  transition: all 0.3s ease-in-out;
+}
+
+.whatsapp-button:hover {
+  transform: scale(1.1);
+  background-color: #128C7E;
+}
+
+.whatsapp-button i {
+  color: #FFF;
+}
+
 </style>
-
-<script>
-  document.getElementById('applySpeed').addEventListener('click', function () {
-    const speed = document.getElementById('transitionSpeed').value;
-    const carouselItems = document.querySelectorAll('.carousel-item');
-
-    // Perbarui kecepatan transisi
-    carouselItems.forEach(item => {
-      item.style.transitionDuration = `${speed / 1000}s`;
-    });
-
-    // Perbarui interval otomatis Bootstrap
-    const carousel = document.querySelector('#carouselExampleCaptions');
-    const carouselInstance = bootstrap.Carousel.getInstance(carousel);
-    carouselInstance._config.interval = parseInt(speed);
-  });
-</script>
-
 
   <!-- end carousel -->
   <!-- Banner End -->
 
   <!-- about us -->
-<div class="about-us mt-5 about-background">
+<div class="about-us mt-2 about-background">
     <div class="container">
         <div class="title-container text-center">
             <h2 class="fw-bold">TENTANG KAMI</h2>
         </div>
         <div class="row mt-4">
             <div class="col-md-6" data-aos="fade-right">
-                <center>
-                    <h5 class="fw-bold about-us-title" style="font-size: 2rem; line-height: 1.2; color: maroon;">
-                     {{$about->judul}}
-                    </h5>
-                </center>
-                <center>
-                <p class="fw-bolder mt-4 about-us-subtitle" style="color: maroon;">
-                    {{$about->subjudul}}
-                </p>
-
-                </center>
+              <img src="image/{{$about->image}}">
             </div>
             <div class="col-md-6" data-aos="fade-left">
                 <p>
-                    {{$about->deskripsi_1}}
+                    {{$about->deskripsi_1}} {{$about->deskripsi_2}}
                 </p>
                 <ul class="list-group list-group-flush">
                     <li class="list-group-item">
@@ -308,14 +338,17 @@
                         {{$about->kelebihan_4}}
                     </li>
                     </ul>
-                        <p class="mt-2" >
-                        {{$about->deskripsi_2}}
-                    </p>
+                      
                 </div>
             </div>
         </div>
     </div>
   <style>
+    .col-md-6 img{
+
+      width:100%;
+      border-radius:15%;
+    }
     .about-background {
       background-image: url('assets/img/bg-port.jpg');
       /* Ganti dengan path gambar yang sesuai */
@@ -370,7 +403,7 @@
   <!-- end about us -->
 
     <!-- services -->
-        <div class="services mt-5 bg-light py-5">
+        <div class="services mt-1 bg-light py-5">
           <div class="container">
             <div class="title-container text-center">
               <h2 class="fw-bold">PRODUK DAN LAYANAN</h2>
@@ -395,7 +428,7 @@
                     </div>
                     <!-- Konten yang akan di-collapse -->
                     <div class="collapse mt-3" id="collapse{{ $service->id }}">
-                    <ul class="card-description" style="text-align: left;">
+                    <ul class="card-description" style="text-align: left; list-style-type:none;">
                     @foreach(explode("\n", $service->description) as $item)
                     <li>{{ trim($item) }}</li>
                     @endforeach
@@ -501,10 +534,10 @@
 
     /* Atur ukuran logo agar lebih kecil */
     .brand-image {
-      max-width: 100px; /* Atur ukuran maksimal untuk logo, bisa disesuaikan */
-      height: auto;     /* Membiarkan height auto agar proporsional */
-      margin: auto;     /* Agar gambar tetap berada di tengah */
-      display: block;   /* Pastikan gambar menjadi elemen block agar mudah diatur */
+      max-width: 100%; /* Atur ukuran maksimal untuk logo, bisa disesuaikan */
+      height: auto;    /* Membiarkan height auto agar proporsional */
+      margin: auto;    /* Agar gambar tetap berada di tengah */
+      display: block;  /* Pastikan gambar menjadi elemen block agar mudah diatur */
     }
 
       /* Tambahkan padding jika ingin memberikan ruang lebih di sekeliling logo */
@@ -517,6 +550,7 @@
           .col-md-3 {
               width: 50%;  /* Mengatur agar gambar lebih besar di layar kecil */
           }
+      
       }
 
       @media (max-width: 576px) {
@@ -529,42 +563,31 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        overflow: hidden;           /* Menyembunyikan overflow agar tidak ada yang terpotong */
+        overflow: hidden;        /* Menyembunyikan overflow agar tidak ada yang terpotong */
       }
 
       .slider .brand-image {
-        max-width: 100%;            /* Maksimal lebar gambar 100% */
-        max-height: 100px;          /* Atur tinggi maksimal gambar agar seragam */
-        object-fit: contain;        /* Menjaga proporsi asli gambar tanpa terpotong */
+        max-width: 100%;          /* Maksimal lebar gambar 100% */
+        max-height: 60px;         /* Atur tinggi maksimal gambar agar seragam */
+        object-fit: contain;      /* Menjaga proporsi asli gambar tanpa terpotong */
       }
   </style>
   <!-- end clients -->
 
-<div class="bootsidemenu-container bootsidemenu-right" id="sideMenu">
-    <!-- Tombol Toggle (bulat) -->
-    <button id="toggleMenu" class="toggle-menu">❯❯</button>
 
-    <!-- Item Menu -->
-    <a href="https://api.whatsapp.com/send/?phone=6287736879970&text=Hallo++Gratama+Finance+Indonesia&type=phone_number&app_absent=0" target="_blank" id="whatsapp-button" class="bootsidemenu-item">
-        <img src="assets/img/wa.png" alt="WhatsApp" class="whatsapp-icon">
-    </a>
-    <!-- <a href="#" class="bootsidemenu-item">
-        <i class="fab fa-instagram fa-2x"></i>
-    </a> -->
-</div>
 
-  <!-- footer -->
+  <!-- footer
 <footer class="mt-5">
   <div class="footer-top bg-dark text-white p-3">
     <div class="container-fluid">
       <div class="row">
-        <div class="col-md-1"></div>
         <div class="col-md-3 ">
           <h4 class="fw-bold">{{ $contact->name }}</h4>
           <p>{{ $contact->description }}</p>
           <p><strong>Telp :</strong> {{ $contact->telepon }}</p>
           <p><strong>Email:</strong> {{ $contact->email }}</p>
         </div>
+          <div class="col-md-2"></div>
 
         <div class="col-md-2 mt-5">
           <h4 class="fw-bold">Tautan</h4>
@@ -591,31 +614,32 @@
             </li>
           </ul>
         </div>
+                  <div class="col-md-2"></div>
+
 
         <div class="col-md-3 d-flex flex-column align-items-center">
-          <div class="logo-top mb-3">
+          <div class="logo-bottom d-flex justify-content-between w-100">
             <img src="assets/img/logoG2.png" alt="Logo G2" class="img-fluid logo-bordered" style="max-width: 100%;">
+            
           </div>
           <div class="logo-bottom d-flex justify-content-between w-100">
             <img src="assets/img/laps-logo.png" alt="Logo LAPS" class="img-fluid logo-bordered" style="max-width: 48%;">
             <img src="assets/img/logo-appi.png" alt="Logo APPI" class="img-fluid logo-bordered" style="max-width: 48%;">
           </div>
         </div>
-        </div>
       </div>
     </div>
-  </div>
+    </div>
+  </div> -->
   <div class="footer-down bg-darker text-white px-5 py-3">
     <div class="container-fluid">
       <div class="row">
         <div class="col-md-1"></div>
         <div class="col-md-5">
-          <div>&copy; 2024 <strong>PT. Gratama Finance Indonesia</strong>. All Rights Reserved.</div>
-          <div>Design by me</div>
+          <div>&copy; 2025 <strong>PT. Gratama Finance Indonesia</strong>. All Rights Reserved.</div>
         </div>
         <div class="col-md-5 text-end">
           <a href="#" class="text-white mx-2">
-            <i class="fab fa-instagram fa-2x"></i>
           </a>
         </div>
       </div>
@@ -646,7 +670,7 @@
 
 .footer-top .container-fluid {
     max-width: 1200px;
-    margin: 0 auto; /* Memusatkan kontainer */
+    margin: 0 , 10; /* Memusatkan kontainer */
 }
 
 .footer-top h4, 
@@ -686,18 +710,38 @@ ul.list-group .list-item a {
 @media (max-width: 768px) {
     .footer-top .col-md-3, 
     .footer-top .col-md-2 {
-        text-align: center;
+        text-align: left;
         margin-bottom: 20px;
+    }
+        .about-background {
+        background-size:200%;
+        }
+    .carousel-item img{
+      padding-top: 25%;
+      height: auto;
+    }
+    .mt-5{
+      margin-top: 1rem !important;
+    }
+
+    .carousel-indicators{
+      display:none;
+    }
+    .carousel-control-next-icon, .carousel-control-prev-icon{
+      display:none;
     }
 
     .logo-bottom {
         flex-direction: column;
         align-items: center;
     }
+    .slider .brand-image{
+        max-width: 40%;
+
+    }
 }
 
 </style>
-</footer>
 
   <script src="assets/vendor/jquery/jquery-3.6.0.min.js"></script>
   <script src="assets/vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
@@ -741,16 +785,6 @@ ul.list-group .list-item a {
   </a> -->
   <!-- end to top -->
 
-<script>
-  const scrollUp = () => {
-    const scrollUp = document.getElementById("scroll-up");
-    // When the scroll is higher than 350 viewport height, add the show-scroll class to the a tag with the scrollup class
-    this.scrollY >= 350
-        ? scrollUp.classList.add("show-scroll")
-        : scrollUp.classList.remove("show-scroll");
-};
-window.addEventListener("scroll", scrollUp);
-</script>
 <!-- jQuery (dibutuhkan untuk slick carousel) -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <!-- JavaScript slick carousel -->
@@ -814,19 +848,48 @@ window.addEventListener("scroll", scrollUp);
 </script>
 
 <script>
-  $(document).ready(function() {
-    // Saat mengarahkan kursor ke menu dropdown
-    $('.nav-item.dropdown').hover(
-        function() {
-            // Slide down pada dropdown-menu
-            $(this).find('.dropdown-menu').stop(true, true).slideDown(200);
-        },
-        function() {
-            // Slide up pada dropdown-menu
-            $(this).find('.dropdown-menu').stop(true, true).slideUp(200);
-        }
-    );
+$(document).ready(function() {
+    
+    // --- This function checks if the device is a touch device ---
+    function isTouchDevice() {
+        return ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    }
+
+    if (isTouchDevice()) {
+        // --- MOBILE (CLICK) LOGIC ---
+        $('.nav-item.dropdown > a').on('click', function(e) {
+            // Prevent the link from navigating away
+            e.preventDefault(); 
+            // Find the dropdown menu and slide it up or down
+            var $dropdownMenu = $(this).next('.dropdown-menu');
+            // Close other open menus
+            $('.dropdown-menu').not($dropdownMenu).slideUp(200);
+            $dropdownMenu.slideToggle(200);
+        });
+
+        // --- Close menu when tapping anywhere else on the page ---
+        $(document).on('click', function(e) {
+            // If the click is NOT inside a dropdown, close all dropdowns
+            if (!$(e.target).closest('.nav-item.dropdown').length) {
+                $('.dropdown-menu').slideUp(200);
+            }
+        });
+
+    } else {
+        // --- DESKTOP (HOVER) LOGIC ---
+        $('.nav-item.dropdown').hover(
+            function() {
+                // On hover-in, slide down the menu
+                $(this).find('.dropdown-menu').stop(true, true).slideDown(200);
+            },
+            function() {
+                // On hover-out, slide up the menu
+                $(this).find('.dropdown-menu').stop(true, true).slideUp(200);
+            }
+        );
+    }
 });
 </script>
 </body>
 </html>
+

@@ -17,6 +17,7 @@ class Contact extends Model
         'alamat',
         'email',
         'telepon',
+        'whatsapp',
         'maps_embed'
     ];
 }

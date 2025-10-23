@@ -21,6 +21,7 @@ class CreateContactTable extends Migration
             $table->string('alamat');
             $table->string('email');
             $table->string('telepon');
+            $table->string('whatsapp');
             $table->string('maps_embed');
             $table->timestamps();
         });

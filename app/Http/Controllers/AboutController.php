@@ -74,8 +74,7 @@ class AboutController extends Controller
         $about = About::find($id);
 
         $request->validate([
-            'judul' => 'required',
-            'subjudul' => 'required',
+            'iamge' => 'image',
             'deskripsi_1' => 'required',
             'deskripsi_2' => 'required',
             'kelebihan_1' => 'required',
@@ -86,6 +85,14 @@ class AboutController extends Controller
 
         $input = $request->all();
 
+        if ($image = $request->file('image')) {
+            $destinationPath = 'image/';
+            $imageName = $image->getClientOriginalName();
+            $image->move($destinationPath, $imageName);
+            $input['image'] = $imageName;
+        }else {
+            unset($input['image']);
+        }
         $about->update($input);
 
         return redirect('admin/about')->with('message', 'Data berhasil diedit');

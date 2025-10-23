@@ -86,7 +86,7 @@
           <p><strong>Telp :</strong> {{$contact->telepon}}</p>
           <p><strong>Email:</strong> {{$contact->email}}</p>
         </div>
-        <!-- <div class="col-md-2">
+        <div class="col-md-2">
           <h4 class="fw-bold">Layanan Kami</h4>
           <ul class="list-group list-unstyled">
             @foreach($services as $service)
@@ -97,7 +97,7 @@
             </li>
             @endforeach
           </ul>
-        </div> -->
+        </div>
         <div class="col-md-2">
           <h4 class="fw-bold">Tautan</h4>
           <ul class="list-group list-unstyled">

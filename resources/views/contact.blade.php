@@ -51,6 +51,13 @@
                 @error('telepon')
                 <small style="color:red">{{$message}}</small>
                 @enderror
+                  <div class="form-group">
+                    <label for="">Whatsapp</label>
+                    <input type="text" class="form-control" name="whatsapp" placeholder="Whatsapp" value="{{ $contact->whatsapp }}">
+                </div>
+                @error('whatsapp')
+                <small style="color:red">{{$message}}</small>
+                @enderror
                 <div class="form-group">
                     <label for="">Maps Embed</label>
                     <textarea name="maps_embed" id="" cols="30" rows="10" class="form-control" placeholder="Maps Embed">{{ $contact->maps_embed }}</textarea>

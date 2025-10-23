@@ -19,6 +19,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootsidemenu@1.0.2/dist/bootsidemenu.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@200&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
   <title>PT. Gratama Finance Indonesia</title>
 </head>
 
@@ -26,8 +28,8 @@
 
 <body>
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow shadow-sm fixed-top custom-navbar">
-  <div class="container d-flex align-items-center">
-    <a class="navbar-brand">
+  <div class="container-fluid">
+    <a href="{{ url('/') }}" class="navbar-brand">
       <img src="assets/img/logoG.png" alt="Digital Creative" class="logo">
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
@@ -40,7 +42,7 @@
           <a class="nav-link fw-bolder @if(Request::is('/')) active @endif" href="/">Beranda</a>
         </li>
         <li class="nav-item dropdown mx-3">
-          <a class="nav-link fw-bolder dropdown-toggle @if(Request::is('about')) active @endif" href="#"
+          <a class="nav-link fw-bolder dropdown-toggle @if(Request::is('about','kelola','publikasi','laporan')) active @endif" href="#"
             id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
             Tentang Kami
           </a>
@@ -52,24 +54,17 @@
           </ul>
         </li>
         <li class="nav-item mx-3">
-          <a class="nav-link fw-bolder @if(Request::is('portfolio')) active @endif" href="galeri">Galeri</a>
+          <a class="nav-link fw-bolder @if(Request::is('galeri')) active @endif" href="galeri">Galeri</a>
         </li>
         <li class="nav-item mx-3">
           <a class="nav-link fw-bolder @if(Request::is('services')) active @endif" href="karir">Karir</a>
         </li>
 
         <!-- Hubungi Kami Dropdown -->
-        <li class="nav-item dropdown mx-3">
-          <a class="nav-link fw-bolder dropdown-toggle @if(Request::is('contact')) active @endif" href="#"
-            id="contactDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Hubungi Kami
-          </a>
-          <ul class="dropdown-menu" aria-labelledby="contactDropdown">
-            <li><a class="dropdown-item" href="contact">Kontak</a></li>
-            <li><a class="dropdown-item" href="http://localhost/pengaduan/contact.html" target="_blank">Pengaduan</a></li>
-            <!-- <li><a class="dropdown-item" href="lokasi">Lokasi Kantor</a></li> -->
-          </ul>
+          <li class="nav-item mx-3">
+          <a class="nav-link fw-bolder @if(Request::is('contact')) active @endif" href="contact">Hubungi Kami</a>
         </li>
+
 
         <!-- Pengaduan Dropdown -->
         <!-- <li class="nav-item dropdown mx-3">
@@ -87,7 +82,9 @@
     </div>
     <div class="marquee-container ms-auto d-none d-lg-block">
       <div class="marquee">
+        <a href="/login" target="_blank" style="text-decoration:none;color:#C62E2E">
         <span>Gratama telah berizin dan diawasi oleh OJK.</span>
+  </a>
       </div>
     </div>
   </div>
@@ -110,27 +107,208 @@
         </div>
       </div>
       <p class="text-center mt-4"><h5><center>"Bersama, kami membangun kebersamaan dan semangat melalui setiap momen yang berharga."</center></h5></p>
-      <div class="row mt-5">
-        <div class="col-md-12">
-            <div class="mansory portfolio-container">
-                <div class="mansory-sizer"></div>
-                @foreach ($portfolio as $item)
-                <div class="mansory-item m-2 portfolio-item filter-web">
-                    <img src="image/{{$item->image}}" alt="" class="img-fluid" oncontextmenu="return false;">
-                </div>
-                @endforeach
-            </div>
+      <div class="video-gallery">
+    <div class="title-container text-center">
+      </div>
+    <div class="gallery-container">
+      @foreach ($portfolio as $item)
+      <div class="video-item">
+
+        <div class="card">
+            <img src="image/{{$item->image}}" type="img">
+
+            <div class="card-content">
+              <h3>{{$item->title}}</h3>
+                      <p class="timestamp">{{$item->created_at->format('D M Y')}}</p>
+
+</div>
         </div>
+        
+      </div>
+      @endforeach
+      
+       <!-- The Modal -->
+    <div id="imageModal" class="modal">
+<i class="fa-solid fa-xmark close-button"></i>      <img class="modal-content" id="modalImage">
     </div>
+
+      
+     
+     
     </div>
+  </div>  
+    </div>
+    <a href="https://wa.me/6287736879970?text=Hello%20there!" class="whatsapp-button" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
   </div>
 
   <style>
+ 
+        /* --- Card Styling --- */
+        .card {
+            width: 340px;
+            height: 240px;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s ease;
+        }
 
-    .img-fluid {
+        .card:hover {
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease-in-out;
+        }
+
+        /* --- Overlay Content --- */
+        .card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            transform: translateY(100%);
+            transition: transform 0.4s ease-in-out;
+        }
+
+        /* --- Hover Effect --- */
+        .card:hover .card-content {
+            transform: translateY(0);
+        }
+
+        .card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- Text Styling --- */
+        .card-content h3 {
+            margin: 0;
+            font-size: 1.75rem;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .card-content .timestamp {
+            margin-top: 4px;
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.85);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+        
+        /* --- Modal Styles --- */
+        /* The Modal (background) */
+      .modal {
+    display: none;
+    position: fixed;
+    z-index: 963;
+    padding-top: 310px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+
+        /* Modal Content (the image) */
+        .modal-content {
+    margin: auto;
+    display: block;
+    width: 30%;
+    height: auto;
+    max-width: 60%;
+    max-height: 60vh;
+    border-radius: 13px;
+        }
+
+        /* Add Animation */
+        .modal-content {
+          animation-name: zoom;
+          animation-duration: 0.5s;
+        }
+
+        @keyframes zoom {
+          from {transform:scale(0)}
+          to {transform:scale(1)}
+        }
+
+        /* The Close Button */
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: #bbb;
+            text-decoration: none;
+        }
+        
+        /* Hide scrollbar when modal is open */
+        body.modal-open {
+            overflow: cover;
+        }
+    
+ .navbar .dropdown-item:hover {
+    background-color: #cccccc;
+  }
+
+  .img-fluid {
         pointer-events: none; /* Mencegah drag-and-drop gambar */
         user-select: none;    /* Mencegah pemilihan gambar */
     }
+  .navbar-brand img.logo {
+    height: 70px;
+    width: auto;
+    object-fit: contain;
+  }
+    .whatsapp-button {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  color: #FFF;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 30px;
+  line-height: 60px;
+  z-index: 100;
+  box-shadow: 2px 2px 3px #999;
+  transition: all 0.3s ease-in-out;
+}
+
+.whatsapp-button:hover {
+  transform: scale(1.1);
+  background-color: #128C7E;
+}
+
+.whatsapp-button i {
+  color: #FFF;
+}
 
     .video-gallery {
       background-color: #f8f9fa;
@@ -139,23 +317,23 @@
       margin: auto;
     }
 
-    /* .gallery-title {
-      text-align: center;
-      font-size: 28px;
-      color: #333;
-      margin-bottom: 20px;
-      font-weight: bold;
-    }
+.card {
+  width: 300px;
+  height: 200px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  overflow: hidden; /* Hides the parts of the image that are outside the card */
+}
 
-    .gallery-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 15px;
-      padding: 0 15px;
-    } */
-
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* This is the magic property! */
+}
     .video-item {
       position: relative;
+      object-fit: cover;
+      width: 100%;
       overflow: hidden;
       border-radius: 10px;
       box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
@@ -185,11 +363,13 @@
   </style>
 
   <script>
+    
         // Blokir klik kanan di semua gambar
         document.addEventListener('contextmenu', function (e) {
             if (e.target.tagName === 'IMG') {
                 e.preventDefault();
             }
+          })
   </script>
 
   <div class="video-gallery">
@@ -200,22 +380,25 @@
       <div class="video-item">
         <div class="video-card">
           <video controls>
-            <source src="assets/img/GoKendari.mp4" type="video/mp4">
+            <source src="assets/img/videokskc1.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
-          <h3 class="video-title">KSKC Kendari</h3>
+          <h3 class="video-title">Peresmian Relokasi KSKC Yogya</h3>
         </div>
       </div>
-      <div class="video-item">
+       <div class="video-item">
         <div class="video-card">
           <video controls>
-            <source src="assets/img/MAP_GFI.mp4" type="video/mp4">
+            <source src="assets/img/GO_DURI_54.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
-          <h3 class="video-title">Gratama Finance Indonesia
-          </h3>
+          <h3 class="video-title">
+            KSKC Duri</h3>
         </div>
+        
       </div>
+      
+     
       <div class="video-item">
         <div class="video-card">
           <video controls>
@@ -228,7 +411,7 @@
       <div class="video-item">
         <div class="video-card">
           <video controls>
-            <source src="assets/img/samarinda.mp4" type="video/mp4">
+            <source src="assets/img/Samarinda.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
           <h3 class="video-title">KSKC Samarinda</h3>
@@ -246,13 +429,14 @@
       <div class="video-item">
         <div class="video-card">
           <video controls>
-            <source src="assets/img/GO_DURI_54.mp4" type="video/mp4">
+            <source src="assets/img/MAP_GFI.mp4" type="video/mp4">
             Your browser does not support the video tag.
-          </video>
-          <h3 class="video-title">
-            KSKC Duri</h3>
+          </video>    
+          <h3 class="video-title">Gratama Finance Indonesia
+          </h3>
         </div>
       </div>
+      
     </div>
   </div>  
 
@@ -260,6 +444,10 @@
     .teams {
       background-color: #f8f9fa;
       padding: 40px 0;
+    }
+    .title-container {
+    position: relative;
+    padding-bottom: 50px;
     }
 
     .title-container h2 {
@@ -394,32 +582,22 @@
     }
   </style>
 
-<div class="bootsidemenu-container bootsidemenu-right" id="sideMenu">
-    <!-- Tombol Toggle (bulat) -->
-    <button id="toggleMenu" class="toggle-menu">❯❯</button>
 
-    <!-- Item Menu -->
-    <a href="https://api.whatsapp.com/send/?phone=6287736879970&text=Hallo++Gratama+Finance+Indonesia&type=phone_number&app_absent=0" target="_blank" id="whatsapp-button" class="bootsidemenu-item">
-        <img src="assets/img/wa.png" alt="WhatsApp" class="whatsapp-icon">
-    </a>
-    <!-- <a href="#" class="bootsidemenu-item">
-        <i class="fab fa-instagram fa-2x"></i>
-    </a> -->
-</div>
 
-  <!-- footer -->
+  <!-- footer
 <footer class="mt-5">
-  <div class="footer-top bg-dark text-white p-5">
+  <div class="footer-top bg-dark text-white p-3">
     <div class="container-fluid">
       <div class="row">
-        <div class="col-md-1"></div>
-        <div class="col-md-3">
-          <h4 class="fw-bold">{{$contact->name}}</h4>
-          <p>{{$contact->description}}</p>
-          <p><strong>Telp :</strong> {{$contact->telepon}}</p>
-          <p><strong>Email:</strong> {{$contact->email}}</p>
+        <div class="col-md-3 ">
+          <h4 class="fw-bold">{{ $contact->name }}</h4>
+          <p>{{ $contact->description }}</p>
+          <p><strong>Telp :</strong> {{ $contact->telepon }}</p>
+          <p><strong>Email:</strong> {{ $contact->email }}</p>
         </div>
-        <div class="col-md-2">
+          <div class="col-md-2"></div>
+
+        <div class="col-md-2 mt-5">
           <h4 class="fw-bold">Tautan</h4>
           <ul class="list-group list-unstyled">
             <li class="list-item">
@@ -433,44 +611,48 @@
               </a>
             </li>
             <li class="list-item">
+              <a href="/portfolio" class="text-decoration-none text-white">
+                <i class="fa fa-chevron-right primary"></i> Galeri
+              </a>
+            </li>
+            <li class="list-item">
               <a href="/contact" class="text-decoration-none text-white">
                 <i class="fa fa-chevron-right primary"></i> Hubungi Kami
               </a>
             </li>
           </ul>
         </div>
+                  <div class="col-md-2"></div>
+
+
         <div class="col-md-3 d-flex flex-column align-items-center">
-          <div class="logo-top mb-3">
+          <div class="logo-bottom d-flex justify-content-between w-100">
             <img src="assets/img/logoG2.png" alt="Logo G2" class="img-fluid logo-bordered" style="max-width: 100%;">
+            
           </div>
           <div class="logo-bottom d-flex justify-content-between w-100">
             <img src="assets/img/laps-logo.png" alt="Logo LAPS" class="img-fluid logo-bordered" style="max-width: 48%;">
             <img src="assets/img/logo-appi.png" alt="Logo APPI" class="img-fluid logo-bordered" style="max-width: 48%;">
           </div>
         </div>
+        </div>
       </div>
     </div>
-  </div>
+  </div> -->
   <div class="footer-down bg-darker text-white px-5 py-3">
     <div class="container-fluid">
       <div class="row">
         <div class="col-md-1"></div>
         <div class="col-md-5">
-          <div>&copy; 2024 <strong>PT. Gratama Finance Indonesia</strong>. All Rights Reserved.</div>
-          <div>Design by me</div>
+          <div>&copy; 2025 <strong>PT. Gratama Finance Indonesia</strong>. All Rights Reserved.</div>
         </div>
         <div class="col-md-5 text-end">
           <a href="#" class="text-white mx-2">
-            <i class="fab fa-instagram fa-2x"></i>
           </a>
-          <!-- Uncomment if you want to add more social links -->
-          <!-- <a href="#" class="text-white mx-2">
-            <i class="fab fa-youtube fa-2x"></i>
-          </a> -->
+        </div>
       </div>
     </div>
   </div>
-</div>
 
 <style>
 .footer-top {
@@ -482,6 +664,10 @@
     position: relative;
     z-index: 1; /* Memastikan konten di atas overlay */
 }
+.nav-link.active {
+    color: #ff4081;
+    border-bottom: 4px solid #ff4081;
+  }
 
 /* Overlay transparan */
 .footer-top::before {
@@ -538,7 +724,7 @@ ul.list-group .list-item a {
 @media (max-width: 768px) {
     .footer-top .col-md-3, 
     .footer-top .col-md-2 {
-        text-align: center;
+        text-align: left;
         margin-bottom: 20px;
     }
 
@@ -546,6 +732,7 @@ ul.list-group .list-item a {
         flex-direction: column;
         align-items: center;
     }
+    
 }
 </style>
 </footer>
@@ -566,6 +753,50 @@ ul.list-group .list-item a {
   <script src="assets/js/app.js"></script>
   <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script> -->
   <script src="https://cdn.jsdelivr.net/npm/bootsidemenu@1.0.2/dist/bootsidemenu.min.js"></script>
+  
+  <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get modal elements
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    const closeBtn = document.querySelector('.close-button');
+
+    // Get all card elements that contain images
+    const imageCards = document.querySelectorAll('.gallery-container .card');
+
+    // Loop through each card and add a click event listener
+    imageCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const img = this.querySelector('img');
+            if (img) { // Check if an image exists in the card
+                modal.style.display = "block";
+                modalImg.src = img.src;
+                document.body.classList.add('modal-open'); // Prevent background scrolling
+            }
+        });
+    });
+
+    // Function to close the modal
+    function closeModal() {
+        modal.style.display = "none";
+        document.body.classList.remove('modal-open');
+    }
+
+    // When the user clicks on <span> (x), close the modal
+    if (closeBtn) {
+        closeBtn.onclick = function() {
+            closeModal();
+        }
+    }
+
+    // When the user clicks anywhere outside of the modal content, close it
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+});
+</script>
   <script>
     $(document).ready(function() {
         // Menu awalnya tertutup
@@ -596,23 +827,64 @@ ul.list-group .list-item a {
 </script>
 
 <script>
-  $(document).ready(function() {
-    // Saat mengarahkan kursor ke menu dropdown
-    $('.nav-item.dropdown').hover(
-        function() {
-            // Slide down pada dropdown-menu
-            $(this).find('.dropdown-menu').stop(true, true).slideDown(200);
-        },
-        function() {
-            // Slide up pada dropdown-menu
-            $(this).find('.dropdown-menu').stop(true, true).slideUp(200);
-        }
-    );
+$(document).ready(function() {
+    
+    // --- This function checks if the device is a touch device ---
+    function isTouchDevice() {
+        return ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    }
+
+    if (isTouchDevice()) {
+        // --- MOBILE (CLICK) LOGIC ---
+        $('.nav-item.dropdown > a').on('click', function(e) {
+            // Prevent the link from navigating away
+            e.preventDefault(); 
+            // Find the dropdown menu and slide it up or down
+            var $dropdownMenu = $(this).next('.dropdown-menu');
+            // Close other open menus
+            $('.dropdown-menu').not($dropdownMenu).slideUp(200);
+            $dropdownMenu.slideToggle(200);
+        });
+
+        // --- Close menu when tapping anywhere else on the page ---
+        $(document).on('click', function(e) {
+            // If the click is NOT inside a dropdown, close all dropdowns
+            if (!$(e.target).closest('.nav-item.dropdown').length) {
+                $('.dropdown-menu').slideUp(200);
+            }
+        });
+
+    } else {
+        // --- DESKTOP (HOVER) LOGIC ---
+        $('.nav-item.dropdown').hover(
+            function() {
+                // On hover-in, slide down the menu
+                $(this).find('.dropdown-menu').stop(true, true).slideDown(200);
+            },
+            function() {
+                // On hover-out, slide up the menu
+                $(this).find('.dropdown-menu').stop(true, true).slideUp(200);
+            }
+        );
+    }
 });
 </script>
 
 
-
+<script>
+document.addEventListener('DOMContentLoaded', (event) => {
+    const videos = document.querySelectorAll('video');
+    videos.forEach(video => {
+        video.addEventListener('play', () => {
+            videos.forEach(otherVideo => {
+                if (otherVideo !== video) {
+                    otherVideo.pause();
+                }
+            });
+        });
+    });
+});
+</script>
 </body>
 
 </html>

@@ -9,6 +9,7 @@ class Client extends Model
 {
     use HasFactory;
     
-    // Jika nama tabel berbeda, definisikan seperti ini:
-    // protected $table = 'nama_tabel';
+    protected $fillable = [
+        'title', 'description', 'image'
+    ];
 }

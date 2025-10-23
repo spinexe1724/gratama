@@ -82,6 +82,7 @@ class ContactController extends Controller
             'alamat' => 'required',
             'email' => 'required',
             'telepon' => 'required',
+            'whatsapp' => 'required',
             'maps_embed' => 'required',
         ]);
 

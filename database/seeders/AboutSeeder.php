@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\About;
+use Illuminate\Support\Facades\DB;
+
 
 class AboutSeeder extends Seeder
 {
@@ -15,9 +17,8 @@ class AboutSeeder extends Seeder
      */
     public function run()
     {
-        About::create([
-            'judul' => 'Company',
-            'subjudul' => 'lorem ipsum',
+        db::table('about')->insert([
+           'image'=>'image',
             'deskripsi_1' => 'Lorem Ipsum',
             'deskripsi_2' => 'Lorem Ipsum',
             'kelebihan_1' => 'Lorem Ipsum',

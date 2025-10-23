@@ -7,10 +7,13 @@ use App\Models\About;
 use App\Models\Contact;
 use App\Models\Slider;
 use App\Models\Service;
-use App\Models\Testimonial;
 use App\Models\Portfolio;
 use App\Models\Client;
 use App\Models\Team;
+use App\Models\Career;
+use App\Models\Publikasi;
+use App\Models\Laporan;
+use App\Models\Kategori_Laporan;
 
 
 class HomeController extends Controller
@@ -68,7 +71,7 @@ class HomeController extends Controller
 
     public function portfolio()
     {
-        $portfolio = Portfolio::all();
+        $portfolio = Portfolio::latest()->take(6)->get();
         $contact = Contact::first();
         $services = Service::all();
 
@@ -90,18 +93,7 @@ class HomeController extends Controller
         ));
     }
 
-    public function testimonials()
-    {
-        $testimonials = Testimonial::all();
-        $contact = Contact::first();
-        $services = Service::all();
-
-        return view('home.testimonials', compact(
-            'testimonials',
-            'contact',
-            'services',
-        ));
-    }
+  
 
     public function services()
     {
@@ -113,4 +105,29 @@ class HomeController extends Controller
             'contact',
         ));
     }
+       public function career()
+    {
+        $career = Career::all();
+
+        return view('home.careers',compact(
+            'career'));
+    }
+     public function publikasi()
+    {
+        $publikasi = Publikasi::all();
+        $contact = Contact::first();
+
+        return view('home.publikasi',compact(
+            'publikasi',
+            'contact',
+        ));
+    }
+
+      public function laporan()
+  {
+        // GANTI LOGIKA LAMA dengan yang baru ini:
+        $kategories = Kategori_Laporan::with('laporans')->get();
+        return view('laporan', ['kategories' => $kategories]);
+    }
+
 }
